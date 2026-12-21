@@ -23,6 +23,12 @@ Choose a sample and run a simulated scan. Use Previous and Next to move through 
 
 Drag the 3D model to rotate, scroll to zoom, or focus the canvas and use arrow keys, plus/minus and Home. Switch between the assembled, rear, exploded and cutaway views. On a touch screen, drag to rotate and pinch to zoom.
 
+## Mobile layout
+
+On phones, use **3D model** to explore the reader and **Scan & read** to try it. The reading view has quick Book, News and Lessons choices, a single horizontally scrollable 28-cell Braille row, and fixed Previous, Play/Pause and Next controls at the bottom. These controls remain available while scrolling.
+
+The layout includes large touch targets, larger select text, safe-area padding and a compact phone header. It adapts to phone rotation and returns to the full combined layout on desktop. Pinching the 3D model zooms it without activating the physical buttons. Touch screens use a lower render resolution to reduce graphics load.
+
 ## Scope and targets
 
 This website uses preset text boxes to demonstrate capture and reading order. It does not implement live camera OCR, physical wireless communication or measured actuator performance. Its simple English sample translator uses uncontracted six-dot Braille. Browser speech uses available system voices and is a demonstration of the proposed hardware speech feature.

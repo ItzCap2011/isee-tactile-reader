@@ -4,6 +4,14 @@
 
 An interactive concept for camera glasses paired directly with a portable, standalone Braille reader.
 
+## Animated book demonstration
+
+[Watch A day at the town library](https://itzcap2011.github.io/isee-tactile-reader/book-demo.html).
+
+A 36-second, code-rendered animation shows a fictional blind character using the iSee concept with an open printed book. The block-style town library, avatar, book, camera visualization, fingertip movement and animated pins were created in Three.js. It includes spoken narration, English captions, chapter controls and a downloadable H.264 MP4. It was rendered with local tools, without a paid video-generation service.
+
+The clip illustrates proposed use. It is not footage of a working physical prototype or a real user trial; camera input is preset and pin travel is magnified. The book contains an original sample story used in the simulator.
+
 ## Latest design
 
 - One row of 28 six-dot cells: 168 animated pins.

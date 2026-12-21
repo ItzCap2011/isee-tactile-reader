@@ -1,0 +1,38 @@
+# iSee - Tactile Reader
+
+[Open the interactive simulation](https://itzcap2011.github.io/isee-tactile-reader/)
+
+An interactive concept for camera glasses paired directly with a portable, standalone Braille reader.
+
+## Latest design
+
+- One row of 28 six-dot cells: 168 animated pins.
+- Clear-lens and sunglasses kits, both with a proposed selling price of S$2,499.
+- Rear USB-C charging and a left-side ON/OFF slider. Use the Rear / power view to inspect and click the switch.
+- Internal processor, RAM, storage, direct wireless radio, battery, charging circuitry, speaker and piezo driver, visible in the exploded view.
+- Processor candidate: Radxa ZERO 3W with RK3566, 2 GB RAM and 16 GB eMMC.
+- Planned offline recognition, reading-order correction, Braille translation and speech in the board, without a phone or external network.
+- Audio Back, Play / Pause and Forward keys on top; Braille Previous and Next keys on the front edge.
+- Book, newspaper, article, sign and note examples.
+- Guided a–z Braille lessons with letter selection and spoken dot instructions.
+- Magnified piezo cutaway and refreshed downloadable GLB models for both kits.
+
+## Try it
+
+Choose a sample and run a simulated scan. Use Previous and Next to move through the Braille sections, or Play to hear them. Select Learn Braille for letter practice. Turning off the reader stops scan and speech and clears its pins; turning it on restores the loaded section.
+
+Drag the 3D model to rotate, scroll to zoom, or focus the canvas and use arrow keys, plus/minus and Home. Switch between the assembled, rear, exploded and cutaway views. On a touch screen, drag to rotate and pinch to zoom.
+
+## Scope and targets
+
+This website uses preset text boxes to demonstrate capture and reading order. It does not implement live camera OCR, physical wireless communication or measured actuator performance. Its simple English sample translator uses uncontracted six-dot Braille. Browser speech uses available system voices and is a demonstration of the proposed hardware speech feature.
+
+The landed production target is S$1,250 per kit (S$90 glasses + S$1,160 reader). It is not a confirmed supplier quotation. Manufacturing quality, processor performance, tactile usability, charging, wireless operation and battery life still require physical validation.
+
+The reader battery target is 3.7 V / 5,000 mAh (18.5 Wh). Assuming 85% usable energy and 3–5 W average draw gives about 3.1–5.2 hours of estimated reader runtime. Glasses battery life is separate.
+
+## Files
+
+`index.html` bundles the simulator code, styles, icons and fonts. No build step is required to host it. The two `.glb` files contain the updated models and animation clips. Keep them beside `index.html` so model downloads work. Retain `third-party-licenses.txt` when redistributing the site.
+
+The product features and costs above are proposed design specifications. The website is a concept demonstration, rather than proof of completed hardware.

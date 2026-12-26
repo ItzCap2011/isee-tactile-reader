@@ -282,9 +282,186 @@ select{appearance:none;border:1px solid #dcded4;border-radius:6px;background:#f8
 }
 @media(pointer:coarse){.navigation .control{min-height:44px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;transition-duration:1ms!important}}
+html:has(#tour[open]){overflow:hidden}
+#tour{
+  width:min(1000px,calc(100vw - 32px),calc((100dvh - 210px)*1.7778));
+  min-width:min(450px,calc(100vw - 24px));
+  max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);
+  border:0;padding:0;border-radius:18px;background:#f6f5ef;
+  color:#183e34;box-shadow:0 14px 74px #05171266;overscroll-behavior:contain
+}
+#tour::backdrop{background:#071c18e6}
+#tour[open]{display:flex;flex-direction:column}
+#tour>*{flex:none}
+.tour-head,.tour-bar,.tour-links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tour-head{justify-content:space-between;padding:10px 20px;position:sticky;top:0;z-index:1;background:#f6f5ef}
+.tour-head h2{font-size:clamp(17px,2.3vw,24px);letter-spacing:-.045em}
+#tour video{width:100%;background:#183e34;display:block;aspect-ratio:16/9;object-fit:contain}
+#tour button,#tour summary,.tour-links button{
+ font:800 14px Manrope,Arial,sans-serif;border:0;min-height:44px;
+ padding:10px 15px;cursor:pointer;color:var(--green);border-radius:9px;background:transparent
+}
+#tour button:hover,#tour summary:hover{background:#e5e6dc}
+#tour #tour-skip,.tour-links button{background:#234237;color:white}
+#tour #tour-skip:hover,.tour-links button:hover{background:#345b4b}
+#tour #tour-listen{background:#ff9c62;color:#182f28}
+#tour #tour-listen:hover{background:#ffaf83}
+#tour-subtitle{background:#102f27;color:#fffaf1;font-size:clamp(16px,1.52vw,21px);font-weight:650;line-height:1.4;min-height:4em;display:grid;place-items:center;text-align:center;padding:8px 22px}
+.tour-bar{padding:10px 18px;gap:4px 8px}
+#tour-hide{text-decoration:underline;text-underline-offset:4px}
+#tour details{margin-left:auto}
+#tour details[open]{width:100%;border-top:1px solid #c4d0c8}
+#tour-lines{line-height:1.6;font-size:16px;padding:4px 14px 16px}
+#tour-lines p{margin-bottom:13px}
+#tour-note{padding:0 20px 16px;font-size:14px;font-weight:700}
+.tour-links{gap:6px 22px;margin-top:15px}
+.tour-links .film-link{margin:0}
+.tour-links button{display:inline-flex;align-items:center;gap:10px}
+.tour-links button svg{color:#ff9c62}
+@media(max-width:600px){
+ .tour-head{padding:7px 12px;gap:4px}
+ .tour-bar{padding:8px 10px;gap:5px;justify-content:space-between}
+ #tour button,#tour summary{padding:9px 10px;font-size:13px}
+ #tour details{margin:0}
+ #tour-subtitle{padding:9px 12px;min-height:5.4em}
+ .tour-links{gap:2px 14px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #tour{width:min(98vw,840px);min-width:0}
+ #tour video{height:calc(100dvh - 152px);aspect-ratio:auto}
+ .tour-head,.tour-bar{padding:2px 12px}
+ #tour-subtitle{min-height:0;padding:4px 10px;font-size:14px}
+}
+
 </style>
 </head>
 <body data-mobile-panel="explore">
+<dialog id="tour" aria-labelledby="tour-heading">
+  <div class="tour-head">
+    <h2 id="tour-heading">How iSee works</h2>
+    <button type="button" id="tour-skip" autofocus>Skip intro <span aria-hidden="true">→</span></button>
+  </div>
+  <video controls muted playsinline preload="none" poster="./isee-mechanism.jpg" aria-label="iSee 3D demonstration, from camera to tactile pins" aria-describedby="tour-subtitle">
+    <track kind="captions" label="English" srclang="en" data-file="./isee-mechanism.vtt">
+  </video>
+  <div id="tour-subtitle" aria-live="off">See how the camera glasses and tactile reader work together.</div>
+  <div class="tour-bar">
+    <button type="button" id="tour-listen">Listen from start</button>
+    <button type="button" id="tour-hide">Don’t show again</button>
+    <details><summary>Transcript</summary><div id="tour-lines"><p><strong>One page, two ways to read</strong> Imagine opening a book with iSee. You can feel the words in Braille or listen to them.</p><p><strong>The camera in the frame</strong> A tiny camera at the corner of the glasses captures the page and sends the image wirelessly to the reader.</p><p><strong>From pixels to words</strong> Inside the reader, a chip uses optical character recognition to turn the shapes in the photo into letters.</p><p><strong>Reading order</strong> The software straightens the page. It groups words into lines and reads down the left column before moving to the right.</p><p><strong>From letters to dots</strong> The reader translates the text using English Braille rules. Take the lowercase word cat. Each letter here uses one cell.</p><p><strong>One letter, six pins</strong> For the letter C, dots one and four rise. Those are the two top dots in a six dot cell.</p><p><strong>Inside a single dot</strong> Under each pin is a flexible strip. A driver circuit applies voltage to its piezoelectric layers.</p><p><strong>How the pin moves</strong> One layer expands as the other contracts. The strip bends up, pushing the pin through its guide. When the voltage drops, the pin lowers.</p><p><strong>A line you can feel</strong> Across twenty eight cells, the reader sets a hundred and sixty eight pins. The raised dots stay in place while you read.</p><p><strong>Power and charging</strong> Slide the orange switch on the left to turn the reader on or off. The back has a USB C charging port.</p><p><strong>Moving through Braille</strong> On the front edge, press the orange right arrow for the next section. The left arrow brings the previous section back.</p><p><strong>Reading aloud</strong> On top, press the middle button to hear the text. Press again to pause, then once more to resume.</p><p><strong>Skipping through speech</strong> The left audio key goes back one section. The right audio key skips ahead. The Braille line follows along.</p><p><strong>Back to the book</strong> With iSee, the reader chooses how to follow the page. Read by touch, listen aloud, or switch between the two.</p></div></details>
+  </div>
+  <div id="tour-note" role="status" hidden></div>
+</dialog>
+<script>
+(()=>{
+  const dialog=document.getElementById('tour');
+  const video=dialog.querySelector('video');
+  const track=video.querySelector('track');
+  const skip=document.getElementById('tour-skip');
+  const listen=document.getElementById('tour-listen');
+  const hide=document.getElementById('tour-hide');
+  const note=document.getElementById('tour-note');
+  const captions=document.getElementById('tour-subtitle');
+  const pref='isee.tactile.skipMechanism';
+  let opener=null;
+  let blocked=false;
+  const initial=(!location.hash || location.hash==='#demo');
+  function preferredOff(){
+    try{return localStorage.getItem(pref)==='1'}catch{return false}
+  }
+  function announce(message){
+    note.hidden=!message;
+    note.textContent=message;
+  }
+  function updateAudio(){
+    const silent=video.muted||video.volume===0;
+    listen.hidden=!silent && !blocked;
+    listen.textContent=silent?'Listen from start':'Play video';
+  }
+  function syncCaption(){
+    const cue=track.track.activeCues?.[0];
+    captions.textContent=cue?.text||'';
+  }
+  function play(){
+    blocked=false;
+    updateAudio();
+    video.play().catch(error=>{
+      if(!dialog.open||error.name==='AbortError'||video.error)return;
+      blocked=true;
+      updateAudio();
+      announce('Press play to start the demonstration.');
+    });
+  }
+  function openVideo(button){
+    if(dialog.open)return;
+    opener=button;
+    const manual=Boolean(button);
+    video.muted=!manual;
+    skip.innerHTML=manual?'Close <span aria-hidden="true">×</span>':'Skip intro <span aria-hidden="true">→</span>';
+    hide.hidden=preferredOff();
+    dialog.querySelector('details').open=false;
+    dialog.showModal();
+    if(!video.hasAttribute('src')||video.error){
+      track.src=track.dataset.file;
+      video.src='./isee-mechanism.mp4';
+      track.track.mode='hidden';
+      video.load();
+    }else{video.currentTime=0}
+    dialog.scrollTop=0;
+    announce('');
+    if(!manual && matchMedia('(prefers-reduced-motion: reduce)').matches){
+      blocked=true;
+      updateAudio();
+      announce('Press play to start the demonstration.');
+    }else play();
+  }
+  function finish(){
+    video.pause();
+    if(dialog.open)dialog.close();
+  }
+  function restore(){
+    video.pause();
+    if(dialog.open)return;
+    (opener||document.getElementById('tour-replay'))?.focus({preventScroll:true});
+  }
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('#tour-replay');
+    if(button)openVideo(button);
+  });
+  skip.onclick=finish;
+  hide.onclick=()=>{
+    try{localStorage.setItem(pref,'1')}
+    catch{announce('This browser could not save your choice. Use Skip intro to continue.');return}
+    finish();
+  };
+  listen.onclick=()=>{
+    video.muted=false;
+    if(!video.volume)video.volume=1;
+    video.currentTime=0;
+    announce('');
+    play();
+  };
+  video.addEventListener('playing',()=>{blocked=false;updateAudio();announce('')});
+  video.addEventListener('volumechange',updateAudio);
+  video.addEventListener('ended',()=>{if(!opener)finish()});
+  video.addEventListener('error',()=>{
+    listen.hidden=true;
+    announce('The video could not load. Read the transcript below or continue to the simulator.');
+  });
+  track.track.addEventListener('cuechange',syncCaption);
+  track.addEventListener('error',()=>{captions.textContent='English transcript available below.'});
+  video.addEventListener('webkitbeginfullscreen',()=>{track.track.mode='showing'});
+  video.addEventListener('webkitendfullscreen',()=>{track.track.mode='hidden'});
+  video.addEventListener('fullscreenchange',()=>{
+    track.track.mode=document.fullscreenElement===video?'showing':'hidden';
+  });
+  dialog.addEventListener('close',restore);
+  dialog.addEventListener('cancel',()=>video.pause());
+  window.addEventListener('pagehide',()=>video.pause());
+  if(initial && (!preferredOff()||location.hash==='#demo'))openVideo(null);
+})();
+</script>
+
 <a class="skip-link" href="#simulator">Skip to simulator</a>
 <header class="masthead">
   <div class="frame topbar">
@@ -314,7 +491,12 @@ select{appearance:none;border:1px solid #dcded4;border-radius:6px;background:#f8
       <h1 id="title">From print to Braille</h1>
       <p>Camera glasses capture the page. The reader recognises, translates and speaks the text locally.</p>
       <div class="feature-tags"><span>Phone-free design</span><span>Offline processing in the reader</span><span>Both kits · S$2,499 target price</span></div>
-      <a class="film-link" href="./book-demo.html"><svg aria-hidden="true" focusable="false"
+      <div class="tour-links">
+        <button type="button" id="tour-replay" aria-haspopup="dialog" aria-controls="tour">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3Q5 1 7 2L22 11Q23 12 22 13L7 22Q5 23 5 21Z"/></svg>
+          Watch how iSee works <span aria-hidden="true">· 1:38</span>
+        </button>
+        <a class="film-link" href="./book-demo.html"><svg aria-hidden="true" focusable="false"
   class="lucide lucide-clapperboard"
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -331,6 +513,7 @@ select{appearance:none;border:1px solid #dcded4;border-radius:6px;background:#f8
   <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
   <path d="m6.18 5.276 3.1 3.899" />
 </svg> Watch the animated book demo <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
     <div class="intro-spec"><strong>28 cells</strong><span>168 refreshable pins</span></div>
   </section>

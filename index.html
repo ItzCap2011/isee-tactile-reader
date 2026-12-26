@@ -341,7 +341,7 @@ html:has(#tour[open]){overflow:hidden}
     <h2 id="tour-heading">How iSee works</h2>
     <button type="button" id="tour-skip" autofocus>Skip intro <span aria-hidden="true">→</span></button>
   </div>
-  <video controls muted playsinline preload="none" poster="./isee-mechanism.jpg" aria-label="iSee 3D demonstration, from camera to tactile pins" aria-describedby="tour-subtitle">
+  <video controls muted playsinline preload="none" poster="./isee-mechanism.jpg?v=2" aria-label="iSee 3D demonstration, from camera to tactile pins" aria-describedby="tour-subtitle">
     <track kind="captions" label="English" srclang="en" data-file="./isee-mechanism.vtt">
   </video>
   <div id="tour-subtitle" aria-live="off">See how the camera glasses and tactile reader work together.</div>
@@ -403,7 +403,7 @@ html:has(#tour[open]){overflow:hidden}
     dialog.showModal();
     if(!video.hasAttribute('src')||video.error){
       track.src=track.dataset.file;
-      video.src='./isee-mechanism.mp4';
+      video.src='./isee-mechanism.mp4?v=2';
       track.track.mode='hidden';
       video.load();
     }else{video.currentTime=0}
